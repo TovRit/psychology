@@ -1,0 +1,813 @@
+*{
+  padding: 0;
+  margin: 0;
+}
+
+.woll{
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+header{
+  display: flex;
+  justify-content: center;
+  align-items: content;
+}
+
+.container{
+  width: 95%;
+  padding: 20px 0 0 0px;
+  border-top: none;
+  border-bottom: none;
+}
+
+.container h1{
+font-size: 64px;
+font-weight: 500;
+padding-left: 20px;
+}
+
+
+.container p {
+  margin-top: 16px;
+  font-size:22px;
+  padding-left: 20px
+}
+
+nav {
+  width: 100%;
+  padding: 20px 0 20px 20px;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+nav li {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+
+nav a {
+  display: block;
+  padding: 2px 0 0 0;
+  text-decoration: none;
+  color: #333;
+  font-size: 22px;
+  position: relative;
+}
+
+/* Вертикальная линия 3px перед каждой ссылкой (кроме первой) */nav li a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px; /* Толщина линии */
+  height: 50px; /* Высота линии */
+  background: rgba(137, 63, 0, 1); /* Цвет линии */
+  opacity: 0.7;
+}
+
+.hero-image{
+  margin-top: 15px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 325px;
+  border-radius: 5px;
+}
+
+/* about me section */
+
+.about-me {
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+.about-me h2 {
+    font-size: 2em;
+    text-align: left;
+    margin-bottom: 30px;
+    color: #4d4d4d;
+      border-bottom: 1px solid #dfd7d1; /* Линия под заголовком */
+    padding-bottom: 10px;
+}
+
+.about-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.about-text {
+    padding: 10px;
+    width: 48%;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: #5c5c5c;
+}
+
+.about-text h3 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #4d4d4d;
+}
+
+.quote {
+    width: 28%;
+    padding: 20px;
+    font-style: italic;
+    border-left: 3px solid #ba6b6c;
+    color: #5c5c5c;
+}
+
+ .quote img{
+   margin-top: 10px;
+   width: 360px;
+   height: 300px;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+ }
+
+.quote p {
+  font-size: 1.2rem;
+}
+
+/*  Mobile version */
+
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column;
+    }
+
+    .about-text,
+    .quote,
+    .about-img {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .quote {
+        border-left: none; /* Убираем границу в мобильной версии */
+        padding-left: 0;
+    }
+}
+
+
+/* style work-section */
+
+.work {
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+.work h2 {
+    font-size: 2em;
+    text-align: left;
+    margin-bottom: 10px;
+    color: #4d4d4d;
+    border-bottom: 1px solid #dfd7d1;
+    padding-bottom: 10px;
+}
+
+.description {
+    font-style: italic;
+    margin-bottom: 20px;
+    color: #737373;
+    text-align: right;
+}
+
+/* Slider Styles */
+.slider-container {
+  height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    flex-shrink: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    text-align: center;
+}
+
+.slide img {
+    max-width: 100px;
+    max-height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.slide p {
+    font-size: 1.1em;
+    color: #5c5c5c;
+}
+
+.slider-button {
+    position: absolute;
+    top: 100%;
+    transform: translateY(-50%);
+    background-color: #ba6b6c;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.slider-button.prev {
+    left: 15px;
+}
+
+.slider-button.next {
+    right: 10px;
+}
+
+/* Large Screens */
+@media (min-width: 1200px) {
+    .slider-container {
+        max-width: 1200px; /* Ограничение ширины слайдера */
+        margin: 0 auto; /* Центрирование слайдера */
+    }
+
+    .slides {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* Отображаем 3 слайда в ряд */
+        gap: 20px; /* Отступы между слайдами */
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+        width: auto; /* Автоматическая ширина для слайдов */
+    }
+}
+
+/*  Mobile version */
+@media (max-width: 768px) {
+    .slider-button {
+        display: none;
+    }
+    .hero-image img {
+  width: 100%;
+  height: 100px;
+}
+}
+/* prices section */
+
+.prices {
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+.prices h2 {
+    font-size: 2em;
+    text-align: left;
+    margin-bottom: 10px; /* Уменьшил margin-bottom */
+    color: #4d4d4d;
+    border-bottom: 1px solid #dfd7d1; /* Линия под заголовком */
+    padding-bottom: 10px;
+}
+
+.prices-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap; /* Добавлено для мобильной версии */
+}
+
+.price-item {
+    flex: 1 1 400px; /* Adjust the width as needed */
+    padding: 15px;
+    transition: transform 0.3s ease;
+    box-sizing: border-box; /* Чтобы padding не увеличивал ширину */
+}
+
+.price-item:last-child{
+  border: none;
+}
+
+.price-item h3 {
+    font-size: 1.3em;
+    margin-bottom: 10px;
+    color: #4d4d4d;
+    text-align: center; /* Центрирование заголовка */
+}
+
+.price-item p {
+    font-size: 1.1em;
+    color: #5c5c5c;
+    margin: 5px 0; /* Убрал лишние отступы */
+}
+
+.price-item p span {
+    font-weight: bold;
+}
+
+.price-item ul {
+    list-style: none; /* Убрали маркеры списка */
+    padding-left: 0; /* Убрали отступ слева у списка */
+}
+
+.price-item li {
+    font-size: 1em;
+    color: #5c5c5c;
+    margin: 3px 0;
+}
+
+/*  Mobile version */
+@media (max-width: 768px) {
+    .prices-container {
+        flex-direction: column; /* Отображение в столбик */
+    }
+
+    .price-item {
+        flex: 1 1 100%; /* Занимает всю ширину экрана */
+        margin-bottom: 20px;
+    }
+}
+
+
+/* Qualification Section Styles */
+.qualifications {
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+.qualifications h2 {
+    font-size: 2em;
+    text-align: left;
+    margin-bottom: 10px;
+    color: #4d4d4d;
+      border-bottom: 1px solid #dfd7d1; /* Линия под заголовком */
+    padding-bottom: 10px;
+}
+
+.qualifications-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap; /* Для адаптивности */
+}
+
+.qualifications-text {
+    flex: 2;
+    padding: 10px;
+    font-size: 1.1em;
+    line-height: 1.7;
+    color: #5c5c5c;
+}
+
+.qualifications-image {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+}
+
+.qualifications-image p {
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+/* Slider Styles */
+.slider-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    flex-shrink: 0;
+    width: 50%;
+    box-sizing: border-box;
+}
+
+.slide img {
+    width: 100%;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    object-fit: cover;
+}
+
+.slider-button {
+    position: absolute;
+    top: 90%;
+    transform: translateY(-50%);
+    background-color: #ba6b6c;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.slider-button.prev {
+    left: 20px;
+}
+
+.slider-button.next {
+    right: 10px;
+}
+
+/*  Mobile version */
+@media (max-width: 768px) {
+    .qualifications-container {
+        flex-direction: column;
+    }
+
+    .qualifications-text,
+    .qualifications-image {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
+
+/* Общие стили */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f3f0; /* Светло-бежевый фон */
+    color: #4d4d4d; /* Темно-серый текст */
+    line-height: 1.6;
+}
+
+/* Contacts */
+.contacts {
+    padding: 20px;
+    margin-bottom: 40px;
+}
+
+.contacts h2 {
+    font-size: 2em;
+    text-align: left;
+    margin-bottom: 30px;
+    color: #4d4d4d;
+       border-bottom: 1px solid #dfd7d1; /* Линия под заголовком */
+    padding-bottom: 10px;
+}
+.contacts-container {
+  display: flex
+  ;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      flex-direction: row-reverse;
+}
+
+.contacts-image{
+    flex: 1;
+    width: 100%;
+    margin-bottom: 20px;
+}
+.contacts-image img {
+    width: 100%;
+}
+
+.contacts-info {
+    flex: 2;
+    max-width: 400px;
+    text-align: left;
+    padding: 10px;
+}
+
+.contact-button {
+    display: inline-block;
+    background-color: transparent;
+     border: 1px solid #333;
+    color: #333;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    transition: background-color 0.3s;
+}
+
+.contact-button:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+.social-icons {
+    flex: 2;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.icon-item {
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+}
+.social-line{
+    width: 1px;
+    height: 20px;
+    background-color: #dfd7d1;
+    margin: 0 10px;
+}
+
+/*  Mobile version */
+
+@media (max-width: 768px) {
+    .contacts-container {
+        flex-direction: column;
+    }
+    .contacts-image{
+        max-width: 100%;
+    }
+
+    .contacts-info, .social-icons {
+        text-align: center;
+    }
+    .social-icons {
+        margin-top: 20px;
+          flex-direction: row;
+    }
+    .social-line{
+       display: none;
+    }
+}
+
+/* Общие мобильные стили */
+@media (max-width: 768px) {
+  /* Header */
+  .container {
+    width: 100%;
+    padding: 10px;
+    border: none;
+  }
+  
+  .hero-image img {
+  width: 100%;
+  height: 240px;
+}
+  
+  .container h1 {
+    font-size: 28px;
+    padding-left: 0;
+    text-align: center;
+  }
+  
+  .container p {
+    font-size: 16px;
+    padding-left: 0;
+    text-align: center;
+  }
+  
+  /* About Me */
+  .about-container {
+    flex-direction: column;
+  }
+  
+  .about-text, 
+  .quote {
+    width: 100%;
+    padding: 0;
+    margin-bottom: 20px;
+  }
+  
+  .quote {
+    border-left: none;
+    padding-left: 0;
+  }
+  
+  .quote img {
+    width: 100%;
+    height: auto;
+  }
+  
+  /* Work Section */
+  .slider-button {
+    display: none;
+  }
+  
+  .description {
+    text-align: center;
+  }
+  
+  /* Prices */
+  .prices-container {
+    flex-direction: column;
+  }
+  
+  .price-item {
+    flex: 1 1 100%;
+    margin-bottom: 20px;
+  }
+  
+  /* Qualifications */
+  .qualifications-container {
+    flex-direction: column;
+  }
+  
+  .qualifications-text,
+  .qualifications-image {
+    width: 100%;
+  }
+  
+  /* Contacts */
+  .contacts-container {
+    flex-direction: column;
+  }
+  
+  .contacts-image {
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+  
+  .contacts-info {
+    text-align: center;
+    max-width: 100%;
+  }
+  
+  .social-icons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .social-line {
+    display: none;
+  }
+  
+  .icon-item {
+    margin: 5px;
+  }
+}
+
+/* Дополнительные улучшения для очень маленьких экранов */
+@media (max-width: 480px) {
+  .container h1 {
+    font-size: 24px;
+  }
+  
+  .nav a {
+    font-size: 16px;
+  }
+  
+  .about-text, 
+  .quote p,
+  .price-item h3,
+  .qualifications-text p {
+    font-size: 16px;
+  }
+  
+  .price-item p,
+  .price-item li {
+    font-size: 14px;
+  }
+  
+  .contact-button {
+    width: 85%;
+    text-align: center;
+  }
+}
+
+/* Mobile menu styles */
+.mobile-menu {
+  display: none;
+}
+
+.burger-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 30px;
+  height: 22px;
+  cursor: pointer;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.burger-btn span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: #333;
+  transition: all 0.3s ease;
+}
+
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 80%;
+  height: 100vh;
+  background: #f8f3f0;
+  z-index: 1000;
+  padding: 70px 20px 20px;
+  transition: all 0.3s ease;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.mobile-nav.active {
+  left: 0;
+}
+
+.mobile-nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.mobile-nav li {
+  margin-bottom: 20px;
+}
+
+.mobile-nav a {
+  color: #333;
+  text-decoration: none;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+.mobile-nav a:hover {
+  color: #ba6b6c;
+}
+
+/* Burger animation */
+.mobile-menu.active .burger-btn span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.mobile-menu.active .burger-btn span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu.active .burger-btn span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Hide desktop nav on mobile */
+@media (max-width: 768px) {
+  .mobile-menu {
+    display: block;
+  }
+  .nav {
+    display: none;
+  }
+}
+
+.mobile-nav a.active {
+  color: #ba6b6c;
+  font-weight: bold;
+}
+/* В мобильной версии (добавьте в существующие медиа-запросы) */
+@media (max-width: 768px) {
+  /* Изменения для навигации */
+  nav ul {
+    flex-direction: column; /* Меняем направление на вертикальное */
+    align-items: flex-start; /* Выравниваем по левому краю */
+    gap: 15px; /* Добавляем отступы между пунктами */
+  }
+
+  nav li {
+    flex: none; /* Убираем flex-растяжение */
+    width: 100%; /* Занимаем всю ширину */
+    text-align: left; /* Выравниваем текст по левому краю */
+    margin-bottom: 10px; /* Добавляем отступ снизу */
+  }
+
+  /* Убираем вертикальные линии между пунктами */
+  nav li a::before {
+    display: none;
+  }
+
+  /* Стили для активного пункта меню */
+  nav a {
+    padding: 8px 0;
+    font-size: 18px;
+  }
+
+  nav a.active {
+    color: #ba6b6c;
+    font-weight: bold;
+    border-left: 3px solid #ba6b6c;
+    padding-left: 10px;
+  }
+}
+
